@@ -26,7 +26,7 @@ A customized redesign of the Hextra theme for the **[Bit & Byte](https://bbmag.i
 ## 👨‍💻 Maintainers
 
 - [**Goudarz Jafari**](https://github.com/Goudarz) — Reviewer & Lead Developer  
-- [**Ali Arabzade**](https://github.com/AliSkycer) — Developer
+- [**Ali Parvini**](https://github.com/AliParvini) — Developer
 
 
 ## License
