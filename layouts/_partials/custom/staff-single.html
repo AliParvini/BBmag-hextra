@@ -1,7 +1,7 @@
 {{- $contributions := (T "contributions") | default "Contributions" -}}
 {{- $date1 := (T "date1") | default "Date" -}}
 <div class='container mx-auto p-6 flex flex-col lg:flex-row gap-6 {{ partial "utils/page-width" . }}'>
-  {{ partial "sidebar.html" (dict "context" .) }}
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
   {{ partial "toc.html" . }}
 
   <!-- Profile -->
