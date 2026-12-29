@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ if .IsBranch }}
+    {{ partial "custom/staff-list.html" . }}
+  {{ else }}
+    {{ partial "custom/staff-single.html" . }}
+  {{ end }}
+{{ end }}

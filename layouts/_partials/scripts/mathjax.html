@@ -1,0 +1,22 @@
+{{/* MathJax */}}
+{{- /* Loaded by the browser from the CDN pinned in data/hextra/vendor.yaml, with its SRI hash. */ -}}
+{{ $mathjax := (partial "utils/hugo-compat/site-data.html" .).hextra.vendor.mathjax -}}
+{{ $mathjaxJsUrl := urls.JoinPath $mathjax.url "tex-chtml.js" -}}
+<script defer id="MathJax-script" src="{{ $mathjaxJsUrl }}" integrity="{{ index $mathjax.files "tex-chtml.js" }}" crossorigin="anonymous" async></script>
+<script>
+  MathJax = {
+    loader: {
+      load: ["ui/safe"],
+    },
+    tex: {
+      displayMath: [
+        ["\\[", "\\]"],
+        ["$$", "$$"],
+      ],
+      inlineMath: [
+        ["\\(", "\\)"],
+        ["$", "$"],
+      ],
+    },
+  };
+</script>

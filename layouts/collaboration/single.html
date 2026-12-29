@@ -50,18 +50,18 @@
     }
   </style>
 
-  <div class="hx-mx-auto hx-flex hx-max-w-[90rem] hx-px-4 hx-py-8">
+  <div class="mx-auto flex max-w-[90rem] px-4 py-8">
     {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" false) }}
-    <div class="hx-flex hx-w-full hx-min-h-[calc(100vh-var(--navbar-height))] hx-gap-6">
-      <article class="hx-break-words hx-min-w-0">
-        <div class="content hx-mt-6">
+    <div class="flex w-full min-h-[calc(100vh-var(--hextra-navbar-height))] gap-6">
+      <article class="break-words min-w-0">
+        <div class="content mt-6">
         {{ .Content }}
       </article>
       {{ $logo := resources.Get "images/logo.svg" }}
       {{ if $logo }}
         <img src="{{ $logo.RelPermalink }}" alt="Logo" class="logo-img" id="logo">
       {{ else }}
-        <p class="hx-text-red-500">Error: Logo not found in assets</p>
+        <p class="text-red-500">Error: Logo not found in assets</p>
       {{ end }}
     </div>
   </div>
