@@ -22,6 +22,9 @@ module.exports = {
     './themes/hextra/assets/js/feature/*.js',
     './themes/hextra/assets/js/*.js',
   ],
+  // Hextra's own Tailwind v4 CSS already provides the base/preflight reset.
+  // Leaving Tailwind v3's unlayered preflight here overrides Hextra's @layer utilities (hiding images, tab styles, headings, etc.).
+  corePlugins: { preflight: false },
   theme: { extend: {} },
   plugins: [],
   darkMode: ['class', 'html[class~="dark"]'],
