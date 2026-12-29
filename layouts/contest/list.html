@@ -1,0 +1,121 @@
+{{ define "main" }}
+  <style>
+    .contest-container {
+      padding: 16px 10px; 
+      z-index: 1;
+      padding-top: 100px; 
+      position: relative; 
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      border-radius: 0.5rem; 
+    }
+    .contest-border {
+      border: 1px solid #d1d5db; 
+      border-radius: 0.375rem; 
+    }
+    .contest-image {
+      width: 210px;
+      height: 180px;
+      position: absolute;
+      top: -60px;
+      inset-inline-end: -20px; 
+      z-index: 10;
+    }
+    .contest-title {
+      padding-inline-end: 220px;
+    }
+    @media (max-width: 640px) {
+      .contest-container {
+        padding-top: 100px;
+        margin-top: 20px; 
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; 
+        border-radius: 0.5rem; 
+      }
+      .contest-image {
+        position: absolute;
+        top: -50px;
+        left: 50vw !important; 
+        transform: translateX(-50%) !important; 
+        width: 150px;
+        height: 130px;
+        inset-inline-end: auto !important; 
+      }
+      .contest-title {
+        padding-inline-end: 0;
+        text-align: center;
+        margin-top: -70px; 
+      }
+      .contest-border {
+        padding-top: 50px; 
+      }
+    }
+    @media (min-width: 640px) {
+      .contest-container {
+        padding-top: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 0.5rem; 
+      }
+    }
+  </style>
+  <div class='mx-auto flex {{ partial "utils/page-width" . }}'>
+    {{ partial "sidebar.html" (dict "context" .) }}
+    {{ partial "toc.html" . }}
+    <article class="w-full break-words flex min-h-[calc(100vh-var(--hextra-navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+        <div class="content">
+          {{ if .Title }}
+            <h1 class="text-3xl font-bold mb-6">{{ .Title }}</h1>
+          {{ end }}
+          {{ .Content }}
+          
+          <!-- Competitions List Section -->
+          <section class="mt-8">
+            <h2 class="text-2xl font-semibold mb-6">{{ i18n "competitions_title" | default "Competitions" }}</h2>
+            <div class="flex flex-col gap-8">
+              {{ range (sort .Pages "Date" "desc") }}
+                <div onclick="window.location='{{ .RelPermalink }}'" class="cursor-pointer mt-8 mb-6">
+                  <div class="bg-white shadow rounded-lg relative transition-all duration-300 hover:shadow-lg contest-container">
+                    <div class="contest-border"> 
+                      {{ if .Params.image }}
+                        {{ $image := resources.Get .Params.image }}
+                        {{ if $image }}
+                          <img src="{{ $image.RelPermalink }}" alt="{{ .Title }} image" class="object-contain contest-image">
+                        {{ end }}
+                      {{ end }}
+                      <div class="contest-content p-6"> 
+                        <h3 class="text-xl font-medium mb-1 text-gray-900 contest-title">
+                          {{ .Title }}
+                        </h3>
+                        <p class="text-gray-600 mb-4">{{ .Summary | truncate 150 }}</p>
+                        <div class="text-sm text-gray-500 flex flex-col gap-1">
+                          {{ if .Params.start_date }}
+                            <span>{{ i18n "start_date_label" | default "Start" }}: {{ .Params.start_date }}</span>
+                          {{ end }}
+                          {{ if .Params.end_date }}
+                            <span>{{ i18n "end_date_label" | default "End" }}: {{ .Params.end_date }}</span>
+                          {{ end }}
+                          {{ if .Params.status }}
+                            <span class="mt-2 px-2 py-1 rounded
+                              {{ if eq .Params.status "ongoing" }}bg-green-100{{ else if eq .Params.status "completed" }}bg-red-100{{ end }}">
+                              {{ if eq .Params.status "ongoing" }}
+                                <span class="text-green-600">{{ i18n "status_ongoing" | default "Ongoing" }}</span>
+                              {{ else if eq .Params.status "completed" }}
+                                <span class="text-red-600">{{ i18n "status_completed" | default "Completed" }}</span>
+                              {{ end }}
+                            </span>
+                          {{ end }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {{ end }}
+            </div>
+          </section>
+        </div>
+        <div class="mt-16"></div>
+        {{ partial "components/last-updated.html" . }}
+        {{ partial "components/comments.html" . }}
+      </main>
+    </article>
+  </div>
+{{ end }}

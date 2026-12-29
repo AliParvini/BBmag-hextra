@@ -1,0 +1,22 @@
+  <div class='mx-auto flex {{ partial "utils/page-width" . }}'>
+    {{ partial "sidebar.html" (dict "context" .) }}
+    {{ partial "toc.html" . }}
+    <article class="w-full break-words flex min-h-[calc(100vh-var(--hextra-navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+        {{ partial "breadcrumb.html" (dict "page" . "enable" (default true .Params.breadcrumbs)) }}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {{ range .Pages }}
+          <a href="{{ .RelPermalink }}" class="shadow-md rounded-xl p-6 flex flex-col items-center hover:shadow-lg transition dark:text-neutral-200 dark:hover:text-neutral-50">
+              {{ $image := resources.Get .Params.image }}
+            <img src="{{ $image.RelPermalink }}" alt="{{ .Params.fullname }}" class="w-24 h-24 rounded-full border-2 border-blue-400">
+              {{ if .Params.fullname }}<h2 class="text-xl font-bold mt-4">{{ .Params.fullname }}</h2>{{ end }}
+              {{ if .Params.fullname }}<span class="text-gray-500 text-sm mt-1">{{ .Params.role }}</span>{{ end }}
+          </a>
+          {{ end }}
+      </div>
+        {{ partial "components/last-updated.html" . }}
+        {{ partial "components/pager.html" . }}
+        {{ partial "components/comments.html" . }}
+      </main>
+    </article>
+  </div>

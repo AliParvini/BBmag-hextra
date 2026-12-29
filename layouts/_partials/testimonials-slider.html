@@ -1,0 +1,31 @@
+<h3 class="text-center text-3xl font-bold mb-10">{{ .Params.testimonials.title }}</h3>
+<div class="carousel-wrap relative mx-auto max-w-full px-4 h-[400px] max-[768px]:h-auto max-[768px]:min-h-[300px] max-[768px]:px-2 max-[768px]:mb-10 z-10">
+  <ul class="carousel relative w-full h-full">
+    {{ range $index, $testimonial := .Params.testimonials.members }}
+      <li class="items absolute top-0 w-[700px] h-[400px] max-[768px]:w-[90%] max-[768px]:max-w-[300px] max-[768px]:h-auto max-[768px]:min-h-[300px] max-[480px]:max-w-[280px] transition-all duration-600 ease-in-out">
+        <div class="review-card flex flex-col justify-between h-full p-8 max-[768px]:p-4 max-[480px]:p-3 border-2 {{ if eq $index 0 }}border-blue-400{{ else if eq $index 1 }}border-purple-400{{ else if eq $index 2 }}border-green-400{{ else }}border-orange-400{{ end }} bg-blue-100/50 backdrop-blur-md rounded-xl shadow-lg overflow-hidden">
+          {{ with $testimonial.image | resources.Get }}
+            <img src="{{ .RelPermalink }}" alt="{{ $testimonial.name | default "تصویر" }}" class="w-[120px] h-[120px] max-[768px]:w-20 max-[768px]:h-20 max-[480px]:w-16 max-[480px]:h-16 border border-gray-200 object-cover mx-auto mb-2 rounded-full">
+          {{ else }}
+            <p class="text-center">تصویری ارائه نشده</p>
+          {{ end }}
+          <div class="review-author text-center">
+            {{ with $testimonial.name }}
+              <span class="ra-author block text-xl max-[768px]:text-sm max-[480px]:text-xs font-semibold mb-1 break-words">{{ . }}</span>
+            {{ end }}
+            {{ with $testimonial.role }}
+              <span class="ra-role block text-xl max-[768px]:text-xs max-[480px]:text-[10px] text-gray-800 mb-4 break-words dark:text-gray-800 dark:[text-shadow:0_0_5px_rgba(255,255,255,0.8)]">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ with $testimonial.quote }}
+            <p class="text-gray-800 max-[768px]:text-xs max-[480px]:text-[10px] break-words dark:text-gray-800 dark:[text-shadow:0_0_5px_rgba(255,255,255,0.8)]">{{ . }}</p>
+          {{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+  <span class="slider-controls absolute w-full top-1/2 -translate-y-1/2 flex justify-between px-20 max-[768px]:px-2 z-20">
+    <a href="javascript:void(0);" id="prev" class="text-gray-600 hover:text-gray-800"><svg class="text-5xl max-[768px]:text-3xl" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-label="previous" role="img"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></a>
+    <a href="javascript:void(0);" id="next" class="text-gray-600 hover:text-gray-800"><svg class="text-5xl max-[768px]:text-3xl" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-label="next" role="img"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+  </span>
+</div>
