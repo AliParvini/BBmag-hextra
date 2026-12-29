@@ -6,7 +6,7 @@
 
 .bbh{--acc:#5BE0FF;--fg:#EEF3FF;--muted:#B4BFDA;--bg:#03050C;
   position:relative;overflow:hidden;width:100%;
-  height:calc(100vh - var(--navbar-height,4rem));height:calc(100svh - var(--navbar-height,4rem));min-height:560px;
+  height:calc(100vh - var(--hextra-navbar-height,4rem));height:calc(100svh - var(--hextra-navbar-height,4rem));min-height:560px;
   background:var(--bg);color:var(--fg);font-family:'BBVazir',Tahoma,sans-serif;isolation:isolate;
   -webkit-font-smoothing:antialiased}
 .bbh *,.bbh *::before,.bbh *::after{box-sizing:border-box}
