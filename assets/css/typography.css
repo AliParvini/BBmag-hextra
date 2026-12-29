@@ -129,7 +129,8 @@
   }
 }
 
-article details > summary {
+article details > summary,
+main details > summary {
   &::-webkit-details-marker {
     @apply hx:hidden;
   }
