@@ -110,7 +110,7 @@
                   {{ end }}
                 </ul>
               </div>
-              {{ with $page.Params.date }}
+              {{ with $page.Date }}
                 <span class="text-gray-500 text-sm mt-2 md:mt-0">{{ $date1 }}: {{ . | time.Format "2 January 2006" }}</span>
               {{ end }}
             </div>
