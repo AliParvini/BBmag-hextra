@@ -16,7 +16,7 @@
 {{- $collaboration := (T "collaboration") | default "Collaboration" -}}
 
 {{- $footerWidth := "max-w-screen-xl" -}}
-{{- with .Site.Params.footer.width -}}-
+{{- with .Site.Params.footer.width -}}
   {{ if eq . "wide" -}}
     {{ $footerWidth = "max-w-[90rem]" -}}
   {{ else if eq . "full" -}}
@@ -95,19 +95,19 @@
           <h3 class="text-gray-600 text-lg font-semibold mb-4">{{ $quicklinks }}</h3>
           <ul class="font-semibold text-gray-600 space-y-2">
             {{ if eq .Page.Lang "fa" }}
-              <li><a href="/fa/issues" class="hover:text-blue-500 transition-colors text-sm">{{ $issues }}</a></li>
-              <li><a href="/fa/interviews" class="hover:text-blue-500 transition-colors text-sm">{{ $interviews }}</a></li>
-              <li><a href="/fa/staff" class="hover:text-blue-500 transition-colors text-sm">{{ $staff }}</a></li>
-              <li><a href="/fa/references" class="hover:text-blue-500 transition-colors text-sm">{{ $references }}</a></li>
-              <li><a href="/fa/collaboration" class="hover:text-blue-500 transition-colors text-sm">{{ $collaboration }}</a></li>
-              <li><a href="/fa/about" class="hover:text-blue-500 transition-colors text-sm">{{ $about }}</a></li>
+              <li><a href="/fa/issues/" class="hover:text-blue-500 transition-colors text-sm">{{ $issues }}</a></li>
+              <li><a href="/fa/interviews/" class="hover:text-blue-500 transition-colors text-sm">{{ $interviews }}</a></li>
+              <li><a href="/fa/staff/" class="hover:text-blue-500 transition-colors text-sm">{{ $staff }}</a></li>
+              <li><a href="/fa/references/" class="hover:text-blue-500 transition-colors text-sm">{{ $references }}</a></li>
+              <li><a href="/fa/collaboration/" class="hover:text-blue-500 transition-colors text-sm">{{ $collaboration }}</a></li>
+              <li><a href="/fa/about/" class="hover:text-blue-500 transition-colors text-sm">{{ $about }}</a></li>
             {{ else if eq .Page.Lang "en" }}
-              <li><a href="/en/issues" class="hover:text-blue-500 transition-colors text-sm">{{ $issues }}</a></li>
-              <li><a href="/en/interviews" class="hover:text-blue-500 transition-colors text-sm">{{ $interviews }}</a></li>
-              <li><a href="/en/staff" class="hover:text-blue-500 transition-colors text-sm">{{ $staff }}</a></li>
-              <li><a href="/en/references" class="hover:text-blue-500 transition-colors text-sm">{{ $references }}</a></li>
-              <li><a href="/en/collaboration" class="hover:text-blue-500 transition-colors text-sm">{{ $collaboration }}</a></li>
-              <li><a href="/en/about" class="hover:text-blue-500 transition-colors text-sm">{{ $about }}</a></li>
+              <li><a href="/en/issues/" class="hover:text-blue-500 transition-colors text-sm">{{ $issues }}</a></li>
+              <li><a href="/en/interviews/" class="hover:text-blue-500 transition-colors text-sm">{{ $interviews }}</a></li>
+              <li><a href="/en/staff/" class="hover:text-blue-500 transition-colors text-sm">{{ $staff }}</a></li>
+              <li><a href="/en/references/" class="hover:text-blue-500 transition-colors text-sm">{{ $references }}</a></li>
+              <li><a href="/en/collaboration/" class="hover:text-blue-500 transition-colors text-sm">{{ $collaboration }}</a></li>
+              <li><a href="/en/about/" class="hover:text-blue-500 transition-colors text-sm">{{ $about }}</a></li>
             {{ end }}
           </ul>
         </div>
@@ -130,7 +130,7 @@
                   گودرز جعفری
                 </a>
                 <span class="and">و</span>
-                <a href="/fa/staff/parvini" class="developer-link">
+                <a href="/fa/staff/ali-parvini/" class="developer-link">
                   علی پروینی
                 </a>
             </span>
@@ -143,7 +143,7 @@
                   Goudarz Jafari
                 </a>
                 <span class="and">&</span>
-                <a href="/en/staff/parvini" class="developer-link">
+                <a href="/en/staff/ali-parvini/" class="developer-link">
                   Ali Parvini
                 </a>
             </span>
